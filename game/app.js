@@ -167,7 +167,8 @@ function boardScreen() {
       <table><tr><th># bot</th><th>played</th><th>W</th><th>D</th><th>L</th><th>league pts</th><th>avg score</th><th>diff</th></tr>
       ${rows.map((r, i) => `<tr class="${i === 0 ? 'top' : ''}"><td>${i + 1}. ${esc(r.bot.name)} <small style="font-weight:600">${esc(r.bot.tagline)}</small></td><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.losses}</td><td>${r.points}</td><td>${r.avgScore.toFixed(1)}</td><td>${r.diff > 0 ? '+' : ''}${r.diff}</td></tr>`).join('')}
       </table>
-      <div style="font-size:20px;margin-top:10px" class="mono">latest fixture: ${esc(fixtures[fixtures.length - 1].a)} ${fixtures[fixtures.length - 1].scoreA}–${fixtures[fixtures.length - 1].scoreB} ${esc(fixtures[fixtures.length - 1].b)} · ${fixtures[fixtures.length - 1].hash}</div>
+      <div style="font-size:20px;margin-top:10px">Developer: a bot is <span class="mono">bid(state) → integer | null</span> (visible state only) · duel logs export/import as JSON, import refuses hash mismatch · add a bot in <span class="mono">game/bots.js</span></div>
+      <div style="font-size:20px;margin-top:6px" class="mono">latest fixture: ${esc(fixtures[fixtures.length - 1].a)} ${fixtures[fixtures.length - 1].scoreA}–${fixtures[fixtures.length - 1].scoreB} ${esc(fixtures[fixtures.length - 1].b)} · ${fixtures[fixtures.length - 1].hash}</div>
     </div>`;
 }
 
